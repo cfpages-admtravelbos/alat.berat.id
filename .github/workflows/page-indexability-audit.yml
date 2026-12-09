@@ -1,0 +1,141 @@
+name: Page Indexability Audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: 'Live HTTPS origin (example: https://kaca.co.id)'
+        required: false
+        default: ''
+        type: string
+      brand:
+        description: 'Brand token every <title> should contain (blank = derive from base_url)'
+        required: false
+        default: ''
+        type: string
+      fetch_live:
+        description: 'Fetch live URLs (slow) or repo-only audit'
+        required: true
+        default: true
+        type: boolean
+      max_urls:
+        description: 'Maximum URLs to audit (0 = all)'
+        required: true
+        default: '0'
+        type: string
+      dup_threshold:
+        description: 'Near-duplicate similarity cutoff'
+        required: true
+        default: '0.75'
+        type: string
+      sitemap:
+        description: 'Repo-relative sitemap path'
+        required: true
+        default: 'sitemap.xml'
+        type: string
+      report_path:
+        description: 'Relative Markdown report path'
+        required: true
+        default: 'reports/indexability.md'
+        type: string
+      allow_untracked:
+        description: 'Allow filesystem fallback when git ls-files is unavailable'
+        required: true
+        default: false
+        type: boolean
+      commit_report:
+        description: 'Commit the report and handoff files to this branch'
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: page-indexability-audit-${{ github.repository }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      BASE_URL: ${{ inputs.base_url }}
+      BRAND: ${{ inputs.brand }}
+      FETCH_LIVE: ${{ inputs.fetch_live }}
+      MAX_URLS: ${{ inputs.max_urls }}
+      DUP_THRESHOLD: ${{ inputs.dup_threshold }}
+      SITEMAP: ${{ inputs.sitemap }}
+      REPORT_PATH: ${{ inputs.report_path }}
+      ALLOW_UNTRACKED: ${{ inputs.allow_untracked }}
+      COMMIT_REPORT: ${{ inputs.commit_report }}
+      REPO_SLUG: ${{ github.repository }}
+      BRANCH_NAME: ${{ github.ref_name }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.11'
+
+      - name: Validate companion engine
+        run: python .github/scripts/indexability_audit.py --help
+
+      - name: Run companion regression tests
+        run: python .github/scripts/test_indexability_audit.py
+
+      - name: Run indexability audit
+        run: |
+          set -euo pipefail
+          LIVE=""
+          [ "$FETCH_LIVE" = "true" ] && LIVE="--fetch-live"
+          UNTRACKED=""
+          [ "$ALLOW_UNTRACKED" = "true" ] && UNTRACKED="--allow-untracked"
+          python .github/scripts/indexability_audit.py audit \
+            --root "$GITHUB_WORKSPACE" \
+            --base-url "$BASE_URL" \
+            --brand "$BRAND" \
+            --sitemap "$SITEMAP" \
+            --max-urls "$MAX_URLS" \
+            --dup-threshold "$DUP_THRESHOLD" \
+            --worthy-out "$RUNNER_TEMP/worthy.json" \
+            --fix-out "$RUNNER_TEMP/fix.json" \
+            --report "$REPORT_PATH" \
+            --csv "reports/indexability.csv" \
+            $LIVE $UNTRACKED
+
+      - name: Publish job summary
+        run: |
+          set -euo pipefail
+          {
+            echo "### Page indexability audit"
+            echo "Report: \`$REPORT_PATH\`"
+            sed -n '1,18p' "$REPORT_PATH"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit report and handoff
+        run: |
+          set -euo pipefail
+          if [ "$COMMIT_REPORT" != "true" ]; then
+            echo "Commit disabled by workflow input."
+            exit 0
+          fi
+          mkdir -p reports
+          cp "$RUNNER_TEMP/worthy.json" reports/worthy.json
+          cp "$RUNNER_TEMP/fix.json" reports/fix.json
+          git add -f -- "$REPORT_PATH" reports/indexability.csv reports/worthy.json reports/fix.json
+          if git diff --cached --quiet; then
+            echo "No change; skipping commit."
+            exit 0
+          fi
+          git diff --cached --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh indexability audit"
+          git push origin "HEAD:$BRANCH_NAME"
