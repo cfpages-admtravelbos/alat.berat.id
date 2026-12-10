@@ -111,6 +111,7 @@ jobs:
           git add -A -- "$REPORT_PATH"
           if [ "$APPLY" = "true" ]; then git add -A -- . ':!.github'; fi
           if git diff --cached --quiet; then echo "No change; skipping commit."; exit 0; fi
+          git config core.whitespace cr-at-eol
           git diff --cached --check
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
