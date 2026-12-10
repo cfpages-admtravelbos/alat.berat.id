@@ -1,0 +1,314 @@
+{
+  "site": "https://alat.berat.id",
+  "generated": "2026-12-10",
+  "urls": [
+    {
+      "url": "/asphalt/finisher",
+      "score": 91
+    },
+    {
+      "url": "/asphalt/",
+      "score": 94
+    },
+    {
+      "url": "/asphalt/mixing-plant",
+      "score": 91
+    },
+    {
+      "url": "/berita/",
+      "score": 85
+    },
+    {
+      "url": "/bulldozer",
+      "score": 90
+    },
+    {
+      "url": "/compactor-roller",
+      "score": 94
+    },
+    {
+      "url": "/concrete/",
+      "score": 94
+    },
+    {
+      "url": "/concrete/mixer",
+      "score": 91
+    },
+    {
+      "url": "/concrete/pump-truck",
+      "score": 87
+    },
+    {
+      "url": "/dredger-kapal-keruk",
+      "score": 94
+    },
+    {
+      "url": "/excavator/backhoe",
+      "score": 90
+    },
+    {
+      "url": "/excavator/clamshell-2",
+      "score": 87
+    },
+    {
+      "url": "/excavator/dragline-2",
+      "score": 90
+    },
+    {
+      "url": "/excavator/",
+      "score": 94
+    },
+    {
+      "url": "/excavator/power-shovel-2",
+      "score": 90
+    },
+    {
+      "url": "/jasa/aspal/alam",
+      "score": 87
+    },
+    {
+      "url": "/jasa/aspal/buatan",
+      "score": 87
+    },
+    {
+      "url": "/jasa/aspal/destilasi",
+      "score": 87
+    },
+    {
+      "url": "/jasa/aspal/",
+      "score": 90
+    },
+    {
+      "url": "/jasa/aspal/modifikasi",
+      "score": 87
+    },
+    {
+      "url": "/jasa/bongkar-bangunan",
+      "score": 94
+    },
+    {
+      "url": "/jasa/buang-puing",
+      "score": 90
+    },
+    {
+      "url": "/jasa/coring/aspal",
+      "score": 90
+    },
+    {
+      "url": "/jasa/coring/beton",
+      "score": 83
+    },
+    {
+      "url": "/jasa/coring/",
+      "score": 90
+    },
+    {
+      "url": "/jasa/coring/lantai",
+      "score": 83
+    },
+    {
+      "url": "/jasa/gali/basement",
+      "score": 94
+    },
+    {
+      "url": "/jasa/gali/",
+      "score": 94
+    },
+    {
+      "url": "/jasa/gali/saluran",
+      "score": 94
+    },
+    {
+      "url": "/jasa/",
+      "score": 94
+    },
+    {
+      "url": "/jasa/pasang-pagar-beton",
+      "score": 90
+    },
+    {
+      "url": "/jasa/pasang-paving-conblock",
+      "score": 90
+    },
+    {
+      "url": "/jasa/pembersihan-lahan",
+      "score": 87
+    },
+    {
+      "url": "/jasa/pengangkut",
+      "score": 90
+    },
+    {
+      "url": "/jasa/pengiriman-alat-berat",
+      "score": 94
+    },
+    {
+      "url": "/jasa/pengiriman-kontainer",
+      "score": 94
+    },
+    {
+      "url": "/jasa/pengiriman-motor",
+      "score": 87
+    },
+    {
+      "url": "/jasa/pengolahan-lahan",
+      "score": 90
+    },
+    {
+      "url": "/jasa/perbaikan-jalan",
+      "score": 94
+    },
+    {
+      "url": "/jasa/pertambangan",
+      "score": 83
+    },
+    {
+      "url": "/jasa/pondasi",
+      "score": 90
+    },
+    {
+      "url": "/jasa/septic-tank",
+      "score": 94
+    },
+    {
+      "url": "/jasa/sumur-resapan",
+      "score": 94
+    },
+    {
+      "url": "/jasa/towing",
+      "score": 83
+    },
+    {
+      "url": "/jasa/urug-tanah",
+      "score": 94
+    },
+    {
+      "url": "/jenis",
+      "score": 87
+    },
+    {
+      "url": "/klasifikasi",
+      "score": 90
+    },
+    {
+      "url": "/kontak-kami",
+      "score": 94
+    },
+    {
+      "url": "/layanan/component-rebuild",
+      "score": 94
+    },
+    {
+      "url": "/layanan/equipment-management-solutions",
+      "score": 94
+    },
+    {
+      "url": "/layanan/",
+      "score": 94
+    },
+    {
+      "url": "/layanan/maintenance-service",
+      "score": 94
+    },
+    {
+      "url": "/motor/grader",
+      "score": 87
+    },
+    {
+      "url": "/motor/",
+      "score": 94
+    },
+    {
+      "url": "/motor/scraper",
+      "score": 91
+    },
+    {
+      "url": "/ripper",
+      "score": 90
+    },
+    {
+      "url": "/stone-crusher",
+      "score": 94
+    },
+    {
+      "url": "/suku-cadang",
+      "score": 90
+    },
+    {
+      "url": "/tentang-kami",
+      "score": 94
+    },
+    {
+      "url": "/tower-crane",
+      "score": 91
+    },
+    {
+      "url": "/traktor",
+      "score": 87
+    },
+    {
+      "url": "/truk/angkutan",
+      "score": 94
+    },
+    {
+      "url": "/truk/box",
+      "score": 90
+    },
+    {
+      "url": "/truk/cdd",
+      "score": 90
+    },
+    {
+      "url": "/truk/crane",
+      "score": 90
+    },
+    {
+      "url": "/truk/dump",
+      "score": 87
+    },
+    {
+      "url": "/truk/engkel",
+      "score": 94
+    },
+    {
+      "url": "/truk/fuso",
+      "score": 90
+    },
+    {
+      "url": "/truk/",
+      "score": 94
+    },
+    {
+      "url": "/truk/kontainer",
+      "score": 94
+    },
+    {
+      "url": "/truk/mixer",
+      "score": 94
+    },
+    {
+      "url": "/truk/reefer",
+      "score": 94
+    },
+    {
+      "url": "/truk/tangki",
+      "score": 94
+    },
+    {
+      "url": "/truk/trailer",
+      "score": 87
+    },
+    {
+      "url": "/truk/tronton",
+      "score": 90
+    },
+    {
+      "url": "/truk/wingbox",
+      "score": 94
+    },
+    {
+      "url": "/wheel-track-loader",
+      "score": 91
+    }
+  ]
+}
