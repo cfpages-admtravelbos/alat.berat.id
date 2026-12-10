@@ -1,0 +1,118 @@
+name: Page Index Fix
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: 'Live HTTPS origin (example: https://kaca.co.id)'
+        required: false
+        default: ''
+        type: string
+      brand:
+        description: 'Brand token for titles (blank = derive from base_url)'
+        required: false
+        default: ''
+        type: string
+      fix:
+        description: 'Comma list: canonical,noindex,title,meta_description,images_alt,schema,sitemap'
+        required: true
+        default: 'canonical,noindex,title,meta_description,images_alt,schema,sitemap'
+        type: string
+      sitemap:
+        description: 'Repo-relative sitemap path'
+        required: true
+        default: 'sitemap.xml'
+        type: string
+      apply:
+        description: 'false = dry-run (default); true = write changes'
+        required: true
+        default: false
+        type: boolean
+      max_changes:
+        description: 'Maximum changes (0 = unlimited)'
+        required: true
+        default: '0'
+        type: string
+      report_path:
+        description: 'Relative Markdown report path'
+        required: true
+        default: 'reports/index-fix.md'
+        type: string
+      commit_report:
+        description: 'Commit the report (and applied changes) to this branch'
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: page-index-fix-${{ github.repository }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      BASE_URL: ${{ inputs.base_url }}
+      BRAND: ${{ inputs.brand }}
+      FIXES: ${{ inputs.fix }}
+      SITEMAP: ${{ inputs.sitemap }}
+      APPLY: ${{ inputs.apply }}
+      MAX_CHANGES: ${{ inputs.max_changes }}
+      REPORT_PATH: ${{ inputs.report_path }}
+      COMMIT_REPORT: ${{ inputs.commit_report }}
+      BRANCH_NAME: ${{ github.ref_name }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.11'
+
+      - name: Validate companion engine
+        run: python .github/scripts/index_fix.py --help
+
+      - name: Run companion regression tests
+        run: python .github/scripts/test_index_fix.py
+
+      - name: Run index fix
+        run: |
+          set -euo pipefail
+          APPLY_FLAG=""
+          [ "$APPLY" = "true" ] && APPLY_FLAG="--apply"
+          python .github/scripts/index_fix.py fix \
+            --root "$GITHUB_WORKSPACE" \
+            --base-url "$BASE_URL" \
+            --brand "$BRAND" \
+            --fix "$FIXES" \
+            --sitemap "$SITEMAP" \
+            --max-changes "$MAX_CHANGES" \
+            --report "$REPORT_PATH" \
+            --json-out "$RUNNER_TEMP/index-fix.json" \
+            $APPLY_FLAG
+
+      - name: Publish job summary
+        run: |
+          set -euo pipefail
+          sed -n '1,14p' "$REPORT_PATH" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit report and applied fixes
+        run: |
+          set -euo pipefail
+          if [ "$COMMIT_REPORT" != "true" ]; then echo "Commit disabled."; exit 0; fi
+          git add -A -- "$REPORT_PATH"
+          if [ "$APPLY" = "true" ]; then git add -A -- . ':!.github'; fi
+          if git diff --cached --quiet; then echo "No change; skipping commit."; exit 0; fi
+          git diff --cached --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(index): automated on-page index fixes"
+          git push origin "HEAD:$BRANCH_NAME"
